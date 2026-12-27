@@ -1,6 +1,6 @@
 /* Service worker : fonctionne hors connexion (cache des fichiers de l'application uniquement). */
-var VERSION = 'pms-v1';
-var FICHIERS = ['./', './index.html', './style.css', './core.js', './app.js', './manifest.webmanifest', './icon.svg'];
+var VERSION = 'pms-v2';
+var FICHIERS = ['./', './index.html', './style.css', './core.js', './app.js', './simple.js', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FICHIERS); }).then(function () { return self.skipWaiting(); }));
 });
